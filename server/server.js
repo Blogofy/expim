@@ -1,5 +1,6 @@
 // Локальный сервер: node server/server.js  ->  http://localhost:8080
-// Переменные окружения: PORT (по умолчанию 8080), DB_PATH (по умолчанию data/expim.sqlite).
+// Переменные окружения: PORT (по умолчанию 8080), DB_PATH (по умолчанию data/expim.sqlite),
+// DATASET — набор для пустой базы: extended (демо-магазин, по умолчанию) или task (данные задания).
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, normalize, extname, sep } from 'node:path';
@@ -10,7 +11,7 @@ import { createApp } from '../src/core/app.js';
 const PORT = Number(process.env.PORT || 8080);
 const DB_PATH = process.env.DB_PATH || join(ROOT, 'data', 'expim.sqlite');
 
-const app = createApp({ db: openNodeDb(DB_PATH), sql: loadSql(), feeds: loadFeeds(), mode: 'server' });
+const app = createApp({ db: openNodeDb(DB_PATH), sql: loadSql(), feeds: loadFeeds(), mode: 'server', defaultDataset: process.env.DATASET || 'extended' });
 
 // URL -> папка на диске (та же раскладка, что и в сборке для GitHub Pages).
 const STATIC = [

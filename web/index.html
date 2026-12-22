@@ -4,23 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EXPIM · Управленческая аналитика</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f4fd1'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'>E</text></svg>">
+  <meta name="description" content="Прототип управленческой аналитики для Ozon и Wildberries: себестоимость по FIFO, прибыль, возвраты, остатки, детализация до операций.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23194bd1'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'>E</text></svg>">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
     <div class="brand">
       <span class="logo">E</span>
-      <div><strong>EXPIM</strong><small>Управленческая аналитика · Ozon и Wildberries</small></div>
+      <div><strong>EXPIM</strong><small>Управленческая аналитика</small></div>
     </div>
+    <div class="seg datasets" id="datasets" title="Набор данных"></div>
     <div class="period">
-      <div class="presets" id="presets">
-        <button data-preset="all">Весь период</button>
-        <button data-preset="month">Текущий месяц</button>
+      <div class="seg" id="presets">
+        <button data-preset="all">Всё время</button>
+        <button data-preset="7d">7 дней</button>
+        <button data-preset="30d">30 дней</button>
+        <button data-preset="month">Этот месяц</button>
         <button data-preset="prev">Прошлый месяц</button>
       </div>
-      <label>с <input type="date" id="from"></label>
-      <label>по <input type="date" id="to"></label>
+      <div class="dates">
+        <input type="date" id="from" aria-label="Начало периода">
+        <span>—</span>
+        <input type="date" id="to" aria-label="Конец периода">
+      </div>
+      <small class="muted" id="anchorHint"></small>
     </div>
     <div class="actions">
       <button class="btn" data-open-form="receipt">+ Поступление</button>
@@ -32,7 +40,7 @@
   <div class="banner" id="banner" hidden></div>
 
   <main id="main">
-    <div class="loading" id="loading">Загрузка данных…</div>
+    <div class="loading" id="loading"><span class="spinner"></span>Загружаем данные и считаем FIFO…</div>
   </main>
 
   <footer class="foot" id="foot"></footer>

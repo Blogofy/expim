@@ -1,11 +1,12 @@
 // Демо-режим без сервера: то же ядро (src/core) и те же SQL-файлы,
 // SQLite работает в браузере через sql.js (WebAssembly).
-// База сохраняется в localStorage посетителя.
-import { createApp } from './core/app.js';
+// База сохраняется в IndexedDB посетителя.
+import { createApp, DATASETS, DATASET_FILES } from './core/app.js';
 import { makeTransaction } from './core/db.js';
 
 const SQLJS = 'https://cdn.jsdelivr.net/npm/sql.js@1.12.0/dist/';
-const STORAGE_KEY = 'expim-demo-db-v1';
+const IDB_NAME = 'expim-demo';
+const IDB_KEY = 'db-v2';
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -17,12 +18,32 @@ function loadScript(src) {
   });
 }
 
-const toB64 = (bytes) => {
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(bin);
-};
-const fromB64 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+// ---------- IndexedDB: сохранение файла базы ------------------------------
+function idb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('files');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbGet(key) {
+  const db = await idb();
+  return new Promise((resolve) => {
+    const req = db.transaction('files').objectStore('files').get(key);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => resolve(null);
+  });
+}
+async function idbSet(key, value) {
+  const db = await idb();
+  return new Promise((resolve) => {
+    const tx = db.transaction('files', 'readwrite');
+    tx.objectStore('files').put(value, key);
+    tx.oncomplete = resolve;
+    tx.onerror = resolve;
+  });
+}
 
 /** Адаптер sql.js с тем же контрактом, что и server/db-node.js. */
 export function wrapSqlJs(raw) {
@@ -56,7 +77,7 @@ export function wrapSqlJs(raw) {
   };
 }
 
-export async function startDemo() {
+export async function startDemo(defaultDataset) {
   await loadScript(`${SQLJS}sql-wasm.js`);
   const SQL = await window.initSqlJs({ locateFile: (f) => SQLJS + f });
 
@@ -65,31 +86,30 @@ export async function startDemo() {
     if (!r.ok) throw new Error(`Не удалось загрузить ${path}`);
     return asJson ? r.json() : r.text();
   };
-  const [schema, report, stock, products, purchases, ozon, wb1, wb2] = await Promise.all([
-    get('sql/schema.sql'), get('sql/report_pnl.sql'), get('sql/stock_fifo.sql'),
-    get('data/mock/products.json', true), get('data/mock/purchases.json', true),
-    get('data/mock/ozon_postings.json', true), get('data/mock/wb_report_v1.json', true), get('data/mock/wb_report_v2.json', true),
-  ]);
+  const [schema, report, stock, daily] = await Promise.all(
+    ['schema', 'report_pnl', 'stock_fifo', 'report_daily'].map((f) => get(`sql/${f}.sql`)));
+  const feeds = {};
+  await Promise.all(DATASETS.map(async (id) => {
+    const entries = await Promise.all(Object.entries(DATASET_FILES)
+      .map(async ([key, file]) => [key, await get(`data/mock/${id}/${file}`, true)]));
+    feeds[id] = Object.fromEntries(entries);
+  }));
 
   let raw;
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    raw = saved ? new SQL.Database(fromB64(saved)) : new SQL.Database();
+    const saved = await idbGet(IDB_KEY);
+    raw = saved ? new SQL.Database(saved) : new SQL.Database();
   } catch {
     raw = new SQL.Database();
   }
   raw.exec('PRAGMA foreign_keys = ON');
 
-  const app = createApp({
-    db: wrapSqlJs(raw),
-    sql: { schema, report, stock },
-    feeds: { products, purchases, ozon, wb_v1: wb1, wb_v2: wb2 },
-    mode: 'demo',
-  });
+  const app = createApp({ db: wrapSqlJs(raw), sql: { schema, report, stock, daily }, feeds, mode: 'demo', defaultDataset });
 
   const persist = () => {
-    try { localStorage.setItem(STORAGE_KEY, toB64(raw.export())); } catch { /* приватный режим — работаем без сохранения */ }
+    const bytes = raw.export();
     raw.exec('PRAGMA foreign_keys = ON'); // export() переоткрывает базу и сбрасывает PRAGMA
+    idbSet(IDB_KEY, bytes).catch(() => { /* приватный режим — работаем без сохранения */ });
   };
   persist();
 

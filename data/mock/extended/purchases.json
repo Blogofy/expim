@@ -1,0 +1,170 @@
+[
+ {
+  "doc_number": "ПТ-0001",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "TM-450",
+  "qty": 220,
+  "price": 380
+ },
+ {
+  "doc_number": "ПТ-0002",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "YM-6",
+  "qty": 150,
+  "price": 650
+ },
+ {
+  "doc_number": "ПТ-0003",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "OC-12",
+  "qty": 120,
+  "price": 420
+ },
+ {
+  "doc_number": "ПТ-0004",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "WC-15",
+  "qty": 100,
+  "price": 890
+ },
+ {
+  "doc_number": "ПТ-0005",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "KT-3",
+  "qty": 200,
+  "price": 240
+ },
+ {
+  "doc_number": "ПТ-0006",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "LL-08",
+  "qty": 80,
+  "price": 1450
+ },
+ {
+  "doc_number": "ПТ-0007",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "WB-750",
+  "qty": 220,
+  "price": 310
+ },
+ {
+  "doc_number": "ПТ-0008",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "MR-33",
+  "qty": 70,
+  "price": 520
+ },
+ {
+  "doc_number": "ПТ-0009",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "OP-60",
+  "qty": 80,
+  "price": 1250
+ },
+ {
+  "doc_number": "ПТ-0010",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "SB-40",
+  "qty": 300,
+  "price": 280
+ },
+ {
+  "doc_number": "ПТ-0011",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "HM-2L",
+  "qty": 60,
+  "price": 2150
+ },
+ {
+  "doc_number": "ПТ-0012",
+  "line": 1,
+  "date": "2026-10-01",
+  "sku": "LC-156",
+  "qty": 85,
+  "price": 560
+ },
+ {
+  "doc_number": "ПТ-0013",
+  "line": 1,
+  "date": "2026-11-21",
+  "sku": "KT-3",
+  "qty": 120,
+  "price": 244
+ },
+ {
+  "doc_number": "ПТ-0014",
+  "line": 1,
+  "date": "2026-11-23",
+  "sku": "WC-15",
+  "qty": 60,
+  "price": 944
+ },
+ {
+  "doc_number": "ПТ-0015",
+  "line": 1,
+  "date": "2026-11-26",
+  "sku": "OC-12",
+  "qty": 70,
+  "price": 413
+ },
+ {
+  "doc_number": "ПТ-0016",
+  "line": 1,
+  "date": "2026-11-23",
+  "sku": "LL-08",
+  "qty": 50,
+  "price": 1474
+ },
+ {
+  "doc_number": "ПТ-0017",
+  "line": 1,
+  "date": "2026-11-27",
+  "sku": "WB-750",
+  "qty": 130,
+  "price": 317
+ },
+ {
+  "doc_number": "ПТ-0018",
+  "line": 1,
+  "date": "2026-11-26",
+  "sku": "TM-450",
+  "qty": 140,
+  "price": 393
+ },
+ {
+  "doc_number": "ПТ-0019",
+  "line": 1,
+  "date": "2026-12-03",
+  "sku": "YM-6",
+  "qty": 90,
+  "price": 633
+ },
+ {
+  "doc_number": "ПТ-0020",
+  "line": 1,
+  "date": "2026-12-02",
+  "sku": "OP-60",
+  "qty": 50,
+  "price": 1313
+ },
+ {
+  "doc_number": "ПТ-0021",
+  "line": 1,
+  "date": "2026-12-15",
+  "sku": "MR-33",
+  "qty": 40,
+  "price": 526
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "rrd_id": 410000469,
+  "srid": "4c783d38ec8dad7d",
+  "doc_type_name": "Продажа",
+  "sale_dt": "2026-11-10T13:58:00",
+  "nm_id": 31840024,
+  "sa_name": "YM-6",
+  "quantity": 1,
+  "retail_price_withdisc_rub": 1320,
+  "ppvz_sales_commission": 290,
+  "delivery_rub": 155,
+  "advert_rub": 116
+ }
+]
