@@ -1,0 +1,5 @@
+[
+  { "doc_number": "ПТ-0001", "line": 1, "date": "2026-12-01", "sku": "A-001", "qty": 1, "price": 800 },
+  { "doc_number": "ПТ-0002", "line": 1, "date": "2026-12-03", "sku": "A-001", "qty": 3, "price": 1000 },
+  { "doc_number": "ПТ-0003", "line": 1, "date": "2026-12-04", "sku": "B-001", "qty": 5, "price": 600 }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "rrd_id": 300100001,
+    "srid": "6f1c2d9a8b7e4f3a",
+    "doc_type_name": "Продажа",
+    "sale_dt": "2026-12-06T10:20:00",
+    "nm_id": 23450001,
+    "sa_name": "A-001",
+    "quantity": 1,
+    "retail_price_withdisc_rub": 1500,
+    "ppvz_sales_commission": 150,
+    "delivery_rub": 90,
+    "advert_rub": 100
+  }
+]

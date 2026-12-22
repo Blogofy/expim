@@ -1,0 +1,193 @@
+{
+ "returns": [
+  {
+   "id": 9100001,
+   "posting_number": "87500851-0023-1",
+   "sku": 1590008,
+   "quantity": 1,
+   "returned_at": "2026-10-19T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 90
+  },
+  {
+   "id": 9100002,
+   "posting_number": "87501591-0043-1",
+   "sku": 1590008,
+   "quantity": 2,
+   "returned_at": "2026-10-19T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 180
+  },
+  {
+   "id": 9100003,
+   "posting_number": "87505365-0145-1",
+   "sku": 1590050,
+   "quantity": 1,
+   "returned_at": "2026-10-24T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 90
+  },
+  {
+   "id": 9100004,
+   "posting_number": "87506438-0174-1",
+   "sku": 1590015,
+   "quantity": 1,
+   "returned_at": "2026-10-26T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 90
+  },
+  {
+   "id": 9100005,
+   "posting_number": "87508621-0233-1",
+   "sku": 1590022,
+   "quantity": 1,
+   "returned_at": "2026-10-29T18:30:00Z",
+   "status": "utilized",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100006,
+   "posting_number": "87511211-0303-1",
+   "sku": 1590022,
+   "quantity": 1,
+   "returned_at": "2026-11-06T18:30:00Z",
+   "status": "utilized",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100007,
+   "posting_number": "87512173-0329-1",
+   "sku": 1590001,
+   "quantity": 1,
+   "returned_at": "2026-11-13T18:30:00Z",
+   "status": "utilized",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100008,
+   "posting_number": "87512099-0327-1",
+   "sku": 1590071,
+   "quantity": 1,
+   "returned_at": "2026-11-14T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 220
+  },
+  {
+   "id": 9100009,
+   "posting_number": "87513949-0377-1",
+   "sku": 1590022,
+   "quantity": 1,
+   "returned_at": "2026-11-18T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100010,
+   "posting_number": "87517316-0468-1",
+   "sku": 1590008,
+   "quantity": 1,
+   "returned_at": "2026-11-19T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 90
+  },
+  {
+   "id": 9100011,
+   "posting_number": "87517464-0472-1",
+   "sku": 1590015,
+   "quantity": 1,
+   "returned_at": "2026-11-19T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 90
+  },
+  {
+   "id": 9100012,
+   "posting_number": "87517908-0484-1",
+   "sku": 1590043,
+   "quantity": 1,
+   "returned_at": "2026-11-19T18:30:00Z",
+   "status": "utilized",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100013,
+   "posting_number": "87515947-0431-1",
+   "sku": 1590057,
+   "quantity": 1,
+   "returned_at": "2026-11-20T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 220
+  },
+  {
+   "id": 9100014,
+   "posting_number": "87516872-0456-1",
+   "sku": 1590050,
+   "quantity": 1,
+   "returned_at": "2026-11-22T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 90
+  },
+  {
+   "id": 9100015,
+   "posting_number": "87514578-0394-1",
+   "sku": 1590043,
+   "quantity": 1,
+   "returned_at": "2026-11-23T18:30:00Z",
+   "status": "utilized",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100016,
+   "posting_number": "87514245-0385-1",
+   "sku": 1590001,
+   "quantity": 1,
+   "returned_at": "2026-11-24T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100017,
+   "posting_number": "87519721-0533-1",
+   "sku": 1590001,
+   "quantity": 1,
+   "returned_at": "2026-11-25T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100018,
+   "posting_number": "87520720-0560-1",
+   "sku": 1590078,
+   "quantity": 1,
+   "returned_at": "2026-11-29T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100019,
+   "posting_number": "87520424-0552-1",
+   "sku": 1590057,
+   "quantity": 1,
+   "returned_at": "2026-12-06T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 220
+  },
+  {
+   "id": 9100020,
+   "posting_number": "87523569-0637-1",
+   "sku": 1590043,
+   "quantity": 1,
+   "returned_at": "2026-12-09T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 60
+  },
+  {
+   "id": 9100021,
+   "posting_number": "87527824-0752-1",
+   "sku": 1590008,
+   "quantity": 1,
+   "returned_at": "2026-12-20T18:30:00Z",
+   "status": "returned_to_stock",
+   "return_logistics": 90
+  }
+ ]
+}
