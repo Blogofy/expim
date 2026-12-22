@@ -1,0 +1,15 @@
+{
+  "name": "expim-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EXPIM — прототип управленческой аналитики для Ozon и Wildberries: FIFO, P&L, остатки",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "report": "node --disable-warning=ExperimentalWarning scripts/report.js"
+  }
+}

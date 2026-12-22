@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPIM · Управленческая аналитика</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f4fd1'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'>E</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">E</span>
+      <div><strong>EXPIM</strong><small>Управленческая аналитика · Ozon и Wildberries</small></div>
+    </div>
+    <div class="period">
+      <div class="presets" id="presets">
+        <button data-preset="all">Весь период</button>
+        <button data-preset="month">Текущий месяц</button>
+        <button data-preset="prev">Прошлый месяц</button>
+      </div>
+      <label>с <input type="date" id="from"></label>
+      <label>по <input type="date" id="to"></label>
+    </div>
+    <div class="actions">
+      <button class="btn" data-open-form="receipt">+ Поступление</button>
+      <button class="btn primary" data-open-form="sale">+ Продажа</button>
+    </div>
+  </header>
+
+  <div class="modebar" id="modebar"></div>
+  <div class="banner" id="banner" hidden></div>
+
+  <main id="main">
+    <div class="loading" id="loading">Загрузка данных…</div>
+  </main>
+
+  <footer class="foot" id="foot"></footer>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="drawerTitle"></h3>
+      <button class="icon" id="drawerClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <dialog id="formDialog">
+    <form method="dialog" id="opForm" novalidate></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
